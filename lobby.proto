@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package lobby.v1;
+
+
+message JoinRequest{
+  string room_id = 1;
+  string user_id = 2;
+  string display = 3;
+}
+
+message ChatMessage{
+  string room_id = 1;
+  string user_id = 2;
+  string text  = 3;
+  int64 client_ts = 4;
+}
+
+message HeartBeat{
+  string user_id = 1;
+  int64 client_ts = 2;
+}
+//request
+message ClientEvent{
+  oneof payload {
+    JoinRequest join = 1;
+    ChatMessage chat = 2;
+    HeartBeat heartbeat = 3;
+  }
+}
+
+enum ServerEventType{
+  SERVER_EVENT_TYPE_UNSPECIFIED = 0;
+  USER_JOINED = 1;
+  USER_LEFT = 2;
+  CHAT_BROADCAST = 3;
+  SYSTEM = 4;
+  PRESENCE_SNAPSHOT = 5;
+  ACK =  6; 
+}
+
+message Presence{
+  repeated string user_id = 1;
+}
+
+//response
+message ServerEvent{
+  ServerEventType type = 1;
+  string room_id = 2;
+  string user_id = 3;
+  string text = 4;
+  int64 server_ts = 5;
+
+  Presence presence = 6;
+}
+//service
+service Lobby{
+  rpc Join(stream ClientEvent) returns (stream ServerEvent)
+}
