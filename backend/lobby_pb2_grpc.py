@@ -27,6 +27,8 @@ if _version_not_supported:
 
 class LobbyStub(object):
     """service
+    Note: gRPC-web doesn't support bidirectional streaming
+    We use server-side streaming for receiving events and unary calls for sending
     """
 
     def __init__(self, channel):
@@ -35,19 +37,46 @@ class LobbyStub(object):
         Args:
             channel: A grpc.Channel.
         """
-        self.Join = channel.stream_stream(
+        self.Join = channel.unary_stream(
                 '/lobby.v1.Lobby/Join',
-                request_serializer=lobby__pb2.ClientEvent.SerializeToString,
+                request_serializer=lobby__pb2.JoinRequest.SerializeToString,
+                response_deserializer=lobby__pb2.ServerEvent.FromString,
+                _registered_method=True)
+        self.SendMessage = channel.unary_unary(
+                '/lobby.v1.Lobby/SendMessage',
+                request_serializer=lobby__pb2.ChatMessage.SerializeToString,
+                response_deserializer=lobby__pb2.ServerEvent.FromString,
+                _registered_method=True)
+        self.SendHeartbeat = channel.unary_unary(
+                '/lobby.v1.Lobby/SendHeartbeat',
+                request_serializer=lobby__pb2.HeartBeat.SerializeToString,
                 response_deserializer=lobby__pb2.ServerEvent.FromString,
                 _registered_method=True)
 
 
 class LobbyServicer(object):
     """service
+    Note: gRPC-web doesn't support bidirectional streaming
+    We use server-side streaming for receiving events and unary calls for sending
     """
 
-    def Join(self, request_iterator, context):
-        """Missing associated documentation comment in .proto file."""
+    def Join(self, request, context):
+        """Join a room and receive a stream of events
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SendMessage(self, request, context):
+        """Send a chat message
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SendHeartbeat(self, request, context):
+        """Send heartbeat
+        """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -55,9 +84,19 @@ class LobbyServicer(object):
 
 def add_LobbyServicer_to_server(servicer, server):
     rpc_method_handlers = {
-            'Join': grpc.stream_stream_rpc_method_handler(
+            'Join': grpc.unary_stream_rpc_method_handler(
                     servicer.Join,
-                    request_deserializer=lobby__pb2.ClientEvent.FromString,
+                    request_deserializer=lobby__pb2.JoinRequest.FromString,
+                    response_serializer=lobby__pb2.ServerEvent.SerializeToString,
+            ),
+            'SendMessage': grpc.unary_unary_rpc_method_handler(
+                    servicer.SendMessage,
+                    request_deserializer=lobby__pb2.ChatMessage.FromString,
+                    response_serializer=lobby__pb2.ServerEvent.SerializeToString,
+            ),
+            'SendHeartbeat': grpc.unary_unary_rpc_method_handler(
+                    servicer.SendHeartbeat,
+                    request_deserializer=lobby__pb2.HeartBeat.FromString,
                     response_serializer=lobby__pb2.ServerEvent.SerializeToString,
             ),
     }
@@ -70,10 +109,12 @@ def add_LobbyServicer_to_server(servicer, server):
  # This class is part of an EXPERIMENTAL API.
 class Lobby(object):
     """service
+    Note: gRPC-web doesn't support bidirectional streaming
+    We use server-side streaming for receiving events and unary calls for sending
     """
 
     @staticmethod
-    def Join(request_iterator,
+    def Join(request,
             target,
             options=(),
             channel_credentials=None,
@@ -83,11 +124,65 @@ class Lobby(object):
             wait_for_ready=None,
             timeout=None,
             metadata=None):
-        return grpc.experimental.stream_stream(
-            request_iterator,
+        return grpc.experimental.unary_stream(
+            request,
             target,
             '/lobby.v1.Lobby/Join',
-            lobby__pb2.ClientEvent.SerializeToString,
+            lobby__pb2.JoinRequest.SerializeToString,
+            lobby__pb2.ServerEvent.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SendMessage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/lobby.v1.Lobby/SendMessage',
+            lobby__pb2.ChatMessage.SerializeToString,
+            lobby__pb2.ServerEvent.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SendHeartbeat(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/lobby.v1.Lobby/SendHeartbeat',
+            lobby__pb2.HeartBeat.SerializeToString,
             lobby__pb2.ServerEvent.FromString,
             options,
             channel_credentials,

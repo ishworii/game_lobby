@@ -54,6 +54,15 @@ message ServerEvent{
   Presence presence = 6;
 }
 //service
+// Note: gRPC-web doesn't support bidirectional streaming
+// We use server-side streaming for receiving events and unary calls for sending
 service Lobby{
-  rpc Join(stream ClientEvent) returns (stream ServerEvent);
+  // Join a room and receive a stream of events
+  rpc Join(JoinRequest) returns (stream ServerEvent);
+
+  // Send a chat message
+  rpc SendMessage(ChatMessage) returns (ServerEvent);
+
+  // Send heartbeat
+  rpc SendHeartbeat(HeartBeat) returns (ServerEvent);
 }

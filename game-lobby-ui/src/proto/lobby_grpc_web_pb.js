@@ -75,5 +75,183 @@ proto.lobby.v1.LobbyPromiseClient =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.lobby.v1.JoinRequest,
+ *   !proto.lobby.v1.ServerEvent>}
+ */
+const methodDescriptor_Lobby_Join = new grpc.web.MethodDescriptor(
+  '/lobby.v1.Lobby/Join',
+  grpc.web.MethodType.SERVER_STREAMING,
+  proto.lobby.v1.JoinRequest,
+  proto.lobby.v1.ServerEvent,
+  /**
+   * @param {!proto.lobby.v1.JoinRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.lobby.v1.ServerEvent.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.lobby.v1.JoinRequest} request The request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!grpc.web.ClientReadableStream<!proto.lobby.v1.ServerEvent>}
+ *     The XHR Node Readable Stream
+ */
+proto.lobby.v1.LobbyClient.prototype.join =
+    function(request, metadata) {
+  return this.client_.serverStreaming(this.hostname_ +
+      '/lobby.v1.Lobby/Join',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_Join);
+};
+
+
+/**
+ * @param {!proto.lobby.v1.JoinRequest} request The request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!grpc.web.ClientReadableStream<!proto.lobby.v1.ServerEvent>}
+ *     The XHR Node Readable Stream
+ */
+proto.lobby.v1.LobbyPromiseClient.prototype.join =
+    function(request, metadata) {
+  return this.client_.serverStreaming(this.hostname_ +
+      '/lobby.v1.Lobby/Join',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_Join);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.lobby.v1.ChatMessage,
+ *   !proto.lobby.v1.ServerEvent>}
+ */
+const methodDescriptor_Lobby_SendMessage = new grpc.web.MethodDescriptor(
+  '/lobby.v1.Lobby/SendMessage',
+  grpc.web.MethodType.UNARY,
+  proto.lobby.v1.ChatMessage,
+  proto.lobby.v1.ServerEvent,
+  /**
+   * @param {!proto.lobby.v1.ChatMessage} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.lobby.v1.ServerEvent.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.lobby.v1.ChatMessage} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.lobby.v1.ServerEvent)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.lobby.v1.ServerEvent>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.lobby.v1.LobbyClient.prototype.sendMessage =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/lobby.v1.Lobby/SendMessage',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_SendMessage,
+      callback);
+};
+
+
+/**
+ * @param {!proto.lobby.v1.ChatMessage} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.lobby.v1.ServerEvent>}
+ *     Promise that resolves to the response
+ */
+proto.lobby.v1.LobbyPromiseClient.prototype.sendMessage =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/lobby.v1.Lobby/SendMessage',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_SendMessage);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.lobby.v1.HeartBeat,
+ *   !proto.lobby.v1.ServerEvent>}
+ */
+const methodDescriptor_Lobby_SendHeartbeat = new grpc.web.MethodDescriptor(
+  '/lobby.v1.Lobby/SendHeartbeat',
+  grpc.web.MethodType.UNARY,
+  proto.lobby.v1.HeartBeat,
+  proto.lobby.v1.ServerEvent,
+  /**
+   * @param {!proto.lobby.v1.HeartBeat} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.lobby.v1.ServerEvent.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.lobby.v1.HeartBeat} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.lobby.v1.ServerEvent)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.lobby.v1.ServerEvent>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.lobby.v1.LobbyClient.prototype.sendHeartbeat =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/lobby.v1.Lobby/SendHeartbeat',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_SendHeartbeat,
+      callback);
+};
+
+
+/**
+ * @param {!proto.lobby.v1.HeartBeat} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.lobby.v1.ServerEvent>}
+ *     Promise that resolves to the response
+ */
+proto.lobby.v1.LobbyPromiseClient.prototype.sendHeartbeat =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/lobby.v1.Lobby/SendHeartbeat',
+      request,
+      metadata || {},
+      methodDescriptor_Lobby_SendHeartbeat);
+};
+
+
 module.exports = proto.lobby.v1;
 
