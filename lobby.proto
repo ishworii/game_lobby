@@ -55,5 +55,5 @@ message ServerEvent{
 }
 //service
 service Lobby{
-  rpc Join(stream ClientEvent) returns (stream ServerEvent)
+  rpc Join(stream ClientEvent) returns (stream ServerEvent);
 }
